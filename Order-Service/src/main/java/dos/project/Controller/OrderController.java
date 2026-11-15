@@ -20,7 +20,7 @@ public class OrderController {
     }
 
     @PostMapping("/purchase/{id}")
-    public ResponseEntity<Map<String, String>> purchase(@PathVariable int id) {
+    public ResponseEntity<?> purchase(@PathVariable int id) {
         return orderService.purchase(id);
     }
 }

@@ -35,6 +35,11 @@ public class FrontendService {
         return restTemplate.getForObject(url, Object.class);
     }
 
+    public Object update(int id, Map<String,Object> body) {
+        return restTemplate.exchange(catalogBaseUrl + "/update/" + id,
+                org.springframework.http.HttpMethod.PUT,
+                new org.springframework.http.HttpEntity<>(body), Object.class).getBody();
+    }
     // PURCHASE
     public ResponseEntity<?> purchase(int id) {
         String url = orderBaseUrl + "/purchase/" + id;

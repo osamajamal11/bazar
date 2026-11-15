@@ -34,6 +34,10 @@ public class CatalogService {
             throw new IllegalArgumentException("At least one of quantity or price must be provided");
         }
 
+        if (request.getQuantity() != null && request.getQuantity() < 0
+                || request.getPrice() != null && (!Double.isFinite(request.getPrice()) || request.getPrice() < 0)) {
+            throw new IllegalArgumentException("Quantity and price must be nonnegative");
+        }
         if (bookRepository.findById(id).isEmpty()) {
             throw new BookNotFoundException("Book not found: " + id);
         }

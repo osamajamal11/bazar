@@ -1,0 +1,5 @@
+# Local SQLite databases and verification snapshots
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

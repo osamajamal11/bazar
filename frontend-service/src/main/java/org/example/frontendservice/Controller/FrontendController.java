@@ -27,6 +27,10 @@ public class FrontendController {
         return ResponseEntity.ok(frontendService.info(id));
     }
 
+    @PutMapping("/update/{id}")
+    public Object update(@PathVariable int id, @RequestBody java.util.Map<String,Object> body) {
+        return frontendService.update(id, body);
+    }
     // PURCHASE
     @PostMapping("/purchase/{id}")
     public ResponseEntity<?> purchase(@PathVariable int id) {
