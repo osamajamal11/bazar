@@ -54,7 +54,19 @@ docker compose start order
 Container bazar-order-1 Started
 ```
 
-Both backend outages propagated as 503 through the frontend. Catalog recovery returned 200 with retained inventory and price. Order was started again, but a post-recovery purchase request was not included in this transcript.
+Both backend outages propagated as 503 through the frontend. Catalog recovery returned 200 with retained inventory and price. The user subsequently verified order recovery with this actual response:
+
+```text
+POST http://localhost:8083/purchase/1
+HTTP/1.1 409
+Content-Type: application/json
+Content-Length: 29
+Date: Sun, 15 Nov 2026 00:22:47 GMT
+
+{"error":"Item out of stock"}
+```
+
+This confirms the restarted order service communicates with catalog and propagates the exhausted-stock response through the frontend.
 
 ## User-executed restart persistence evidence
 The user supplied docker compose restart output showing all three containers restarting, followed by a successful GET and a copy of the persisted order database.
