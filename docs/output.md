@@ -15,7 +15,46 @@ The remote name could not be resolved: 'repo.maven.apache.org'
 Cannot start maven from wrapper
 ```
 
-The initial agent environment could not run Docker. Subsequent user-provided terminal output confirms all three images built, including each Dockerfile's mvn -B clean verify step, and all three containers started. The user then ran the integration test successfully. Subsequent user-provided restart and database inspection results verify persistence. Service-outage propagation remains unverified.
+The initial agent environment could not run Docker. Subsequent user-provided terminal output confirms all three images built, including each Dockerfile's mvn -B clean verify step, and all three containers started. The user then ran the integration test successfully. Subsequent user-provided restart and database inspection results verify persistence. User-executed outage checks also confirm 503 propagation for both unavailable backends and successful catalog recovery.
+
+## User-executed service-outage evidence
+The user supplied the following results on 2026-11-15. Times below are the HTTP Date headers in GMT.
+
+```text
+docker compose stop catalog
+Container bazar-catalog-1 Stopped
+
+GET http://localhost:8083/info/1
+HTTP/1.1 503
+Date: Sun, 15 Nov 2026 00:18:59 GMT
+{"error":"Upstream service unavailable; purchase outcome may be unknown"}
+
+POST http://localhost:8083/purchase/1
+HTTP/1.1 503
+Date: Sun, 15 Nov 2026 00:19:21 GMT
+{"error":"Upstream service unavailable; purchase outcome may be unknown"}
+
+docker compose start catalog
+Container bazar-catalog-1 Started
+
+GET http://localhost:8083/info/1
+HTTP/1.1 200
+Date: Sun, 15 Nov 2026 00:19:44 GMT
+{"title":"How to get a good grade in DOS in 40 minutes a day.","quantity":0,"price":12.5}
+
+docker compose stop order
+Container bazar-order-1 Stopped
+
+POST http://localhost:8083/purchase/1
+HTTP/1.1 503
+Date: Sun, 15 Nov 2026 00:20:09 GMT
+{"error":"Upstream service unavailable; purchase outcome may be unknown"}
+
+docker compose start order
+Container bazar-order-1 Started
+```
+
+Both backend outages propagated as 503 through the frontend. Catalog recovery returned 200 with retained inventory and price. Order was started again, but a post-recovery purchase request was not included in this transcript.
 
 ## User-executed restart persistence evidence
 The user supplied docker compose restart output showing all three containers restarting, followed by a successful GET and a copy of the persisted order database.
