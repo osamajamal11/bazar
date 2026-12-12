@@ -14,10 +14,11 @@ public class CatalogService {
     private BookRepository bookRepository;
 
     public List<BookSearchResult> findByTopic(String topic) {
-        if(bookRepository.findByTopic(topic).isEmpty()) {
+        List<dos.catalogserver.Model.Book> books=bookRepository.findByTopic(topic);
+        if(books.isEmpty()) {
             throw new BookNotFoundException("No books found for topic: " + topic);
         }
-        return bookRepository.findByTopic(topic).stream()
+        return books.stream()
                 .map(b -> new BookSearchResult(b.getId(), b.getTitle()))
                 .toList();
     }

@@ -4,29 +4,43 @@ services:
     restart: unless-stopped
     environment:
       SPRING_DATASOURCE_URL: jdbc:sqlite:/data/catalog.db
-    volumes:
-      - catalog-data:/data
+      REPLICA_PEER_URL: http://catalog2:8081
+      FRONTEND_BASE_URL: http://frontend:8083
+    volumes: [catalog-data:/data]
+  catalog2:
+    build: ./Catalog-Service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:sqlite:/data/catalog.db
+      REPLICA_PRIMARY_URL: http://catalog:8081
+    volumes: [catalog2-data:/data]
   order:
     build: ./Order-Service
     restart: unless-stopped
     environment:
-      CATALOG_BASE_URL: http://catalog:8081
       SPRING_DATASOURCE_URL: jdbc:sqlite:/data/orders.db
-    volumes:
-      - order-data:/data
-    depends_on:
-      - catalog
+      CATALOG_BASE_URL: http://catalog:8081
+      REPLICA_PEER_URL: http://order2:8082
+    volumes: [order-data:/data]
+  order2:
+    build: ./Order-Service
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:sqlite:/data/orders.db
+      CATALOG_BASE_URL: http://catalog2:8081
+      REPLICA_PRIMARY_URL: http://order:8082
+    volumes: [order2-data:/data]
   frontend:
     build: ./frontend-service
     restart: unless-stopped
-    ports:
-      - "8083:8083"
+    ports: ["${FRONTEND_PORT:-8083}:8083"]
     environment:
       CATALOG_BASE_URL: http://catalog:8081/api/catalog
+      CATALOG_BASE_URLS: http://catalog:8081/api/catalog,http://catalog2:8081/api/catalog
       ORDER_BASE_URL: http://order:8082/api/order
-    depends_on:
-      - catalog
-      - order
+      ORDER_BASE_URLS: http://order:8082/api/order,http://order2:8082/api/order
 volumes:
   catalog-data:
+  catalog2-data:
   order-data:
+  order2-data:

@@ -13,3 +13,13 @@ WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Xen and the Art of Survivin
 INSERT INTO books (title, topic, quantity, price)
 SELECT 'Cooking for the Impatient Undergrad.', 'undergraduate school', 8, 35
 WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Cooking for the Impatient Undergrad.');
+
+INSERT INTO books (title, topic, quantity, price)
+SELECT 'How to finish Project 3 on time', 'new arrivals', 10, 40
+WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'How to finish Project 3 on time');
+INSERT INTO books (title, topic, quantity, price)
+SELECT 'Why theory classes are so hard.', 'new arrivals', 10, 40
+WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Why theory classes are so hard.');
+INSERT INTO books (title, topic, quantity, price)
+SELECT 'Spring in the Pioneer Valley', 'new arrivals', 10, 40
+WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Spring in the Pioneer Valley');

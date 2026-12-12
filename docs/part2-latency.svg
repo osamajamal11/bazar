@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="290" viewBox="0 0 700 290" role="img" aria-label="Mean frontend info latency in milliseconds: cached 8.617, cache bypass 13.361">
+  <rect width="700" height="290" fill="#ffffff"/>
+  <text x="32" y="34" font-family="Arial" font-size="20" fill="#182b49">Frontend info latency (50 requests each)</text>
+  <text x="32" y="59" font-family="Arial" font-size="13" fill="#53657c">Mean response time, lower is faster. Isolated local run, 2026-12-12.</text>
+  <line x1="200" y1="80" x2="200" y2="215" stroke="#7c8ca2"/>
+  <text x="32" y="116" font-family="Arial" font-size="16" fill="#182b49">Cached</text>
+  <rect x="200" y="91" width="276" height="34" rx="4" fill="#2377b8"/>
+  <text x="488" y="114" font-family="Arial" font-size="15" fill="#182b49">8.617 ms</text>
+  <text x="32" y="184" font-family="Arial" font-size="16" fill="#182b49">Cache bypass</text>
+  <rect x="200" y="159" width="428" height="34" rx="4" fill="#7c8ca2"/>
+  <text x="535" y="182" font-family="Arial" font-size="15" fill="#ffffff">13.361 ms</text>
+  <text x="32" y="250" font-family="Arial" font-size="14" fill="#53657c">Cached lookup was 4.744 ms (35.5%) faster in this sample.</text>
+</svg>
