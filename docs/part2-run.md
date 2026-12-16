@@ -1,5 +1,7 @@
 # Lab 2 run and evaluation
 
+> Current checkout: the frontend does not implement `GET /`, cache bypass, or round robin routing. `tests/part2.py` therefore fails its initial home-route check. The commands and measurements below describe the intended Part 2 workflow; see the [README](../README.md#current-implementation-notes) before evaluating this revision.
+
 Prerequisites: Docker Desktop Linux engine and Compose v2, Python 3 for the host test, and free port 8083. From the repository root, back up the Part 1 volumes before upgrading. Existing primary volumes retain their database files; new follower volumes are initialized from primary snapshots at startup.
 
 ```powershell

@@ -1,5 +1,7 @@
 # Lab 2 design
 
+> This document describes the Part 2 design. Some frontend features described below are absent from the current implementation. See [current implementation notes](../README.md#current-implementation-notes) for the differences.
+
 ## Components and deployment
 
 Part 2 extends the Java services from Part 1. Compose runs one frontend, two catalog replicas, and two order replicas. Each backend replica owns a separate SQLite volume. The three new books are seeded under "new arrivals"; the assignment did not specify their topic or initial stock/price, so those are explicit local choices (10 copies, 40 each). Existing volumes retain their previous values.

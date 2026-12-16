@@ -1,4 +1,6 @@
 # Running Part 1
+
+> For the current deployment overview, start with the [README](../README.md). This guide records the Part 1 workflow; the current Compose file also starts catalog and order followers. See the README's implementation notes for known search and Part 2 limitations.
 Prerequisites: Docker Desktop with Linux containers (or Linux Docker Engine), Docker Compose v2, internet access to Docker Hub and Maven Central, and free host port 8083. Python 3 is needed only for the host integration test. No host Java or Maven installation is required for Docker builds.
 
 From the repository root:
