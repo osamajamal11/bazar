@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.Map;
 
@@ -25,7 +26,11 @@ public class FrontendService {
 
     // SEARCH
     public Object search(String topic) {
-        String url = catalogBaseUrl + "/search/" + topic;
+        String url = UriComponentsBuilder.fromUriString(catalogBaseUrl)
+                .pathSegment("search", topic)
+                .build()
+                .encode()
+                .toUriString();
         return restTemplate.getForObject(url, Object.class);
     }
 
