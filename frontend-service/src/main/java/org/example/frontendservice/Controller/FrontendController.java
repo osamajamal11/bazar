@@ -14,6 +14,7 @@ public class FrontendController {
     public FrontendController(FrontendService frontendService) {
         this.frontendService = frontendService;
     }
+    
 
     // SEARCH
     @GetMapping("/search/{topic}")
